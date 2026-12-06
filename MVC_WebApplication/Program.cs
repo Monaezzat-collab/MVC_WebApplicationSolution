@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Mvc;
 using MVC_WebApplication.CustomMiddleware;
 
 namespace MVC_WebApplication
@@ -58,6 +59,27 @@ namespace MVC_WebApplication
             //serve static files from "wwwroot" public .net 9+ before >> useStaticFiles();line before UseRouting();
             app.MapStaticAssets();
             //our URLPatterns & we can repeat it 1+ at least one must be found
+            //Custom Routes at first (before general one)
+
+            //app.MapControllerRoute(
+            //    name:"default",
+            //    pattern:"{controller}/{action}")//variable segment 
+            //    .WithStaticAssets();
+            ////will show 404 it's just baseURL without default values 
+
+
+            //customized action rout (baseURL: shop/11)
+            app.MapControllerRoute(
+                name:"shop",
+                pattern: "shop/{id}",
+                defaults: new
+                {
+                    Controller="Product",
+                    Action="getProductById"
+                    
+                }
+                );
+
             app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}")

@@ -1,10 +1,33 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using MVC_WebApplication.Models;
+using System.Net.Mime;
 
 namespace MVC_WebApplication.Controllers
 {
+    //[Route("Test")] while using route you must add new way on every action at this controller
     public class ProductController : Controller
     {
+        //Add New Action
+
+        //defautl >> Method baseUrl/controllerName/ActionName
+        //            GET   BaseURL/ Product  /  jsonAction
+        //Using attribute routing >> get/baseUrl/json
+
+        [HttpGet("json")]
+        public IActionResult JsonAction()
+        {
+            return Json("Hello From Json Action");
+        }
+        //default >> get baseUrl/product/GetProductByCode
+        //Using attribute routing >> get/baseUrl/ProductCode/code
+
+        [HttpGet("ProductCode/{code:int}")] //with constraints :int >> 404 if no match
+        public IActionResult GetProductByCode(int code)
+        {
+            return Content("Hello from GetProductByCode");
+        }
+
+
         public ContentResult Index()
         {
             ContentResult result = new ContentResult()
@@ -52,6 +75,20 @@ namespace MVC_WebApplication.Controllers
             }
 
             
+        }
+        //default >>GET baseUrl/product/searchProduct modelBinder(id=0) bind from route  "Lw mab3tesh haga"
+        //default >>GET baseUrl/product/searchProduct/10 modelBinder(id=10) bind from route
+        //default >>GET baseUrl/product/searchProduct?20 modelBinder(id=10) bind from query
+
+
+        public IActionResult SearchProduct (int id)
+        {
+            return Json("Hello from searchProduct using mandatory int id ");
+        }
+        [HttpGet("complex")]
+        public IActionResult ComplexSearch(ProductFilter filter) //Binder will create new ProductFilter obj & fill each property by it's name
+        {
+            return Json("Hello from ComplexSearch using Nullable term and minPrice");
         }
         public IActionResult RedirectToLink()
         {
